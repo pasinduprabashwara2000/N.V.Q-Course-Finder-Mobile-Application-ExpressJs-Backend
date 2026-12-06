@@ -1,12 +1,12 @@
-import {Schema, model} from "mongoose"
+import {Schema, Types, model} from "mongoose"
 
 interface IUser {
     name  : string;
     email : string;
     hashedPassword : string;
+    savedCourses : Types.ObjectId;
     role : string;
     isActive : boolean;
-    craetedAt : string;
 }
 
 const userSchema = new Schema<IUser>(
@@ -24,6 +24,12 @@ const userSchema = new Schema<IUser>(
 
         hashedPassword : {
             type : String,
+            required : true
+        },
+
+        savedCourses : {
+            type : Types.ObjectId,
+            ref : "Course",
             required : true
         },
 

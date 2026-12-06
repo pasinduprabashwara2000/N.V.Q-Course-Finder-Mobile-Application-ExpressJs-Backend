@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import AuthRoutes from "./routes/AuthRoutes";
 import InsituteRoutes from "./routes/InsituteRoutes";
+import CourseRoutes from "./routes/CourseRoutes";
+import UserRoutes from "./routes/UserRoutes";
 
 const app = express();
 
@@ -10,8 +12,10 @@ app.use(cors());
 app.use(express.json());
 
 //Routes
-app.use("/api/auth", AuthRoutes )
-app.use("/api/insitute", InsituteRoutes)
+app.use("/api/auth", AuthRoutes );
+app.use("/api/insitute", InsituteRoutes);
+app.use("/api/course", CourseRoutes);
+app.use("/api/user", UserRoutes);
 
 //Default route
 app.get("/", (req, res) => {
